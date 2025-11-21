@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TimeswithVicky</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap");
+
+      body {
+      
+        font-family: "Inter", sans-serif;
+      }
+
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Merriweather", serif;
+      }
+
+    
+      .page-section {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .nav-link.active {
+        color: #2563eb;
+        font-weight: 600;
+        border-bottom: 2px solid #020c20;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-300 text-gray-800 flex flex-col min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-blue-300 shadow-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <a
+              href="#"
+              onclick="showPage('home')"
+              class="flex-shrink-0 flex items-center gap-2"
+            >
+              <i class="fas fa-feather-alt text-blue-600 text-2xl"></i>
+              <span class="font-bold text-xl tracking-tight serif text-gray-900"
+                >TimeswithVicky</span
+              >
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden sm:flex sm:items-center sm:space-x-8">
+            <a
+              href="#"
+              onclick="showPage('home')"
+              id="nav-home"
+              class="nav-link px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-900 border-b-2 border-transparent transition-colors"
+              >Home</a
+            >
+            <a
+              href="#"
+              onclick="showPage('blog')"
+              id="nav-blog"
+              class="nav-link px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-900 border-b-2 border-transparent transition-colors"
+              >Blog</a
+            >
+            <a
+              href="#"
+              onclick="showPage('about')"
+              id="nav-about"
+              class="nav-link px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-900 border-b-2 border-transparent transition-colors"
+              >About</a
+            >
+            <a
+              href="#"
+              onclick="showPage('contact')"
+              id="nav-contact"
+              class="nav-link px-1 pt-1 text-sm font-medium text-gray-500 hover:text-gray-900 border-b-2 border-transparent transition-colors"
+              >Contact</a
+            >
+            <button
+              onclick="showPage('login')"
+              id="nav-login"
+              class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors shadow-md"
+            >
+              Login
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="flex items-center sm:hidden">
+            <button
+              onclick="toggleMobileMenu()"
+              class="p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu (Hidden by default) -->
+      <div
+        id="mobile-menu"
+        class="hidden sm:hidden bg-white border-t border-gray-200"
+      >
+        <div class="pt-2 pb-4 space-y-1">
+          <a
+            href="#"
+            onclick="showPage('home')"
+            class="block pl-3 pr-4 py-2 text-base font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+            >Home</a
+          >
+          <a
+            href="#"
+            onclick="showPage('blog')"
+            class="block pl-3 pr-4 py-2 text-base font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+            >Blog</a
+          >
+          <a
+            href="#"
+            onclick="showPage('about')"
+            class="block pl-3 pr-4 py-2 text-base font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+            >About</a
+          >
+          <a
+            href="#"
+            onclick="showPage('contact')"
+            class="block pl-3 pr-4 py-2 text-base font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+            >Contact</a
+          >
+          <a
+            href="#"
+            onclick="showPage('login')"
+            class="block pl-3 pr-4 py-2 text-base font-medium text-blue-600 hover:bg-blue-50 font-bold"
+            >Login</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8 ">
+      <!-- HOME PAGE -->
+      <div id="home-page" class="page-section">
+        <!-- Hero -->
+        <div class="text-center py-16 lg:py-24">
+          <h1
+            class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl"
+          >
+            <span class="block">Share your story with</span>
+            <span class="block text-blue-800">The world.</span>
+          </h1>
+          <p
+            class="mt-3 max-w-md mx-auto text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl bg-white"
+          >
+            Discover thoughts, stories, and ideas from writers around the globe.
+            Minimalist design for maximum readability.
+          </p>
+          <div class="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
+            <div class="rounded-md shadow">
+              <a
+                href="#"
+                onclick="showPage('blog')"
+                class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:py-4 md:text-lg md:px-10"
+              >
+                Start Reading
+              </a>
+            </div>
+            <div class="mt-3 rounded-md shadow sm:mt-0 sm:ml-3">
+              <a
+                href="#"
+                onclick="showPage('about')"
+                class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-600 bg-white hover:bg-gray-50 md:py-4 md:text-lg md:px-10"
+              >
+                Learn More
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Section -->
+        <div class="mt-12">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-2">
+            Featured Posts
+          </h2>
+          <div class="grid gap-6 lg:grid-cols-3">
+            <!-- Card 1 -->
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
+              onclick="showPage('blog')"
+            >
+              <div class="h-48 bg-gray-200 w-full object-cover relative">
+                <img
+                  src="https://i0.wp.com/notamonk.com/wp-content/uploads/2020/01/Screen-Shot-2020-01-01-at-7.05.37-PM.png?resize=1080%2C675&ssl=1"
+                  alt="Blog"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-blue-600 text-xs font-semibold tracking-wide uppercase"
+                  >Lifestyle</span
+                >
+                <h3 class="mt-2 text-xl font-semibold text-gray-900">
+                  The Art of Minimalism
+                </h3>
+                <p class="mt-3 text-base text-gray-500">
+                  How clutter affects your mind and why less is truly more.
+                </p>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
+              onclick="showPage('blog')"
+            >
+              <div class="h-48 bg-gray-200 w-full object-cover relative">
+                <img
+                  src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Blog"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-green-600 text-xs font-semibold tracking-wide uppercase"
+                  >Technology</span
+                >
+                <h3 class="mt-2 text-xl font-semibold text-gray-900">
+                  Coding in 2024
+                </h3>
+                <p class="mt-3 text-base text-gray-500">
+                  The landscape of web development is changing rapidly.
+                </p>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div
+              class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
+              onclick="showPage('blog')"
+            >
+              <div class="h-48 bg-gray-200 w-full object-cover relative">
+                <img
+                  src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Blog"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6">
+                <span
+                  class="text-purple-600 text-xs font-semibold tracking-wide uppercase"
+                  >Work</span
+                >
+                <h3 class="mt-2 text-xl font-semibold text-gray-900">
+                  Productivity Hacks
+                </h3>
+                <p class="mt-3 text-base text-gray-500">
+                  Small changes to your routine that yield big results.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOG PAGE -->
+      <div id="blog-page" class="page-section hidden">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl serif">
+            Our Latest Articles
+          </h2>
+          <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-500 sm:mt-4">
+            In-depth analysis, stories, and tutorials.
+          </p>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-2">
+          <!-- Blog Post 1 -->
+          <article
+            class="flex flex-col overflow-hidden rounded-lg shadow-lg bg-white"
+          >
+            <div class="flex-shrink-0">
+              <img
+                class="h-48 w-full object-cover"
+                src="https://images.unsplash.com/photo-1496128858413-b36217c2ce36?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                alt=""
+              />
+            </div>
+            <div class="flex-1 bg-white p-6 flex flex-col justify-between">
+              <div class="flex-1">
+                <p class="text-sm font-medium text-blue-600">Article</p>
+                <a href="#" class="block mt-2">
+                  <p class="text-xl font-semibold text-gray-900">
+                    Boost your conversion rate
+                  </p>
+                  <p class="mt-3 text-base text-gray-500">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Architecto accusantium praesentium eius, ut atque fuga
+                    culpa, similique sequi cum eos quis dolorum.
+                  </p>
+                </a>
+              </div>
+              <div class="mt-6 flex items-center">
+                <div class="flex-shrink-0">
+                  <span class="sr-only">Roel Aufderehar</span>
+                  <div
+                    class="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-600"
+                  >
+                    <i class="fas fa-user"></i>
+                  </div>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm font-medium text-gray-900">
+                    Roel Aufderehar
+                  </p>
+                  <div class="flex space-x-1 text-sm text-gray-500">
+                    <time datetime="2020-03-16">Mar 16, 2024</time>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>6 min read</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog Post 2 -->
+          <article
+            class="flex flex-col overflow-hidden rounded-lg shadow-lg bg-white"
+          >
+            <div class="flex-shrink-0">
+              <img
+                class="h-48 w-full object-cover"
+                src="https://images.unsplash.com/photo-1547586696-ea22b4d4235d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                alt=""
+              />
+            </div>
+            <div class="flex-1 bg-white p-6 flex flex-col justify-between">
+              <div class="flex-1">
+                <p class="text-sm font-medium text-blue-600">Video</p>
+                <a href="#" class="block mt-2">
+                  <p class="text-xl font-semibold text-gray-900">
+                    How to use search engine optimization to drive sales
+                  </p>
+                  <p class="mt-3 text-base text-gray-500">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Velit facilis asperiores porro quaerat doloribus, eveniet
+                    dolore. Adipisci tempora aut inventore optio animi., tempore
+                    temporibus quo laudantium.
+                  </p>
+                </a>
+              </div>
+              <div class="mt-6 flex items-center">
+                <div class="flex-shrink-0">
+                  <div
+                    class="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-600"
+                  >
+                    <i class="fas fa-user"></i>
+                  </div>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm font-medium text-gray-900">
+                    Brenna Goyette
+                  </p>
+                  <div class="flex space-x-1 text-sm text-gray-500">
+                    <time datetime="2020-03-10">Mar 10, 2024</time>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>4 min read</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- Blog Post 3 -->
+          <article
+            class="flex flex-col overflow-hidden rounded-lg shadow-lg bg-white"
+          >
+            <div class="flex-shrink-0">
+              <img
+                class="h-48 w-full object-cover"
+                src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                alt=""
+              />
+            </div>
+            <div class="flex-1 bg-white p-6 flex flex-col justify-between">
+              <div class="flex-1">
+                <p class="text-sm font-medium text-blue-600">Case Study</p>
+                <a href="#" class="block mt-2">
+                  <p class="text-xl font-semibold text-gray-900">
+                    Improve your customer experience
+                  </p>
+                  <p class="mt-3 text-base text-gray-500">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Sint harum rerum voluptatem quo recusandae magni placeat
+                    saepe molestiae, sed excepturi cumque corporis perferendis
+                    eligendi.
+                  </p>
+                </a>
+              </div>
+              <div class="mt-6 flex items-center">
+                <div class="flex-shrink-0">
+                  <div
+                    class="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-600"
+                  >
+                    <i class="fas fa-user"></i>
+                  </div>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm font-medium text-gray-900">Daniela Metz</p>
+                  <div class="flex space-x-1 text-sm text-gray-500">
+                    <time datetime="2020-02-12">Feb 12, 2024</time>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>11 min read</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ABOUT PAGE -->
+      <div id="about-page" class="page-section hidden">
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+          <div class="px-4 py-5 sm:px-6 bg-gray-50">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">
+              About Us
+            </h3>
+            <p class="mt-1 max-w-2xl text-sm text-gray-500">
+              Who we are and what we do.
+            </p>
+          </div>
+          <div class="px-4 py-5 sm:p-6">
+            <div class="lg:flex lg:items-center lg:justify-between">
+              <div class="lg:w-1/2 pr-8">
+                <h2 class="text-3xl font-bold text-gray-900 serif mb-4">
+                  We tell stories that matter.
+                </h2>
+                <p class="text-gray-600 mb-4">
+                  TimeswithVicky was founded in 2024 with a simple mission: to provide a
+                  platform for clear, concise, and impactful writing. We believe
+                  that everyone has a story to tell, and that story deserves to
+                  be heard.
+                </p>
+                <p class="text-gray-600 mb-4">
+                  Our team of writers and editors works tirelessly to curate
+                  content that inspires, educates, and entertains. From
+                  technology trends to lifestyle tips, we cover it all.
+                </p>
+                <div class="mt-6">
+                  <div class="flex items-center gap-4 text-gray-600">
+                    <span
+                      ><i class="fas fa-check text-green-500 mr-2"></i> Quality
+                      Content</span
+                    >
+                    <span
+                      ><i class="fas fa-check text-green-500 mr-2"></i> Expert
+                      Writers</span
+                    >
+                    <span
+                      ><i class="fas fa-check text-green-500 mr-2"></i> Daily
+                      Updates</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="mt-8 lg:mt-0 lg:w-1/2">
+                <img
+                  class="rounded-lg shadow-lg object-cover h-64 w-full"
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Team working"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT PAGE -->
+      <div id="contact-page" class="page-section hidden">
+        <div
+          class="max-w-3xl mx-auto bg-white shadow-lg rounded-lg overflow-hidden"
+        >
+          <div class="px-6 py-8 bg-blue-600 text-white">
+            <h2 class="text-3xl font-bold">Contact Us</h2>
+            <p class="mt-2 text-blue-100">
+              We'd love to hear from you. Send us a message!
+            </p>
+          </div>
+          <form class="p-6 space-y-6" onsubmit="handleContactSubmit(event)">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  for="first-name"
+                  class="block text-sm font-medium text-gray-700"
+                  >First name</label
+                >
+                <input
+                  type="text"
+                  name="first-name"
+                  id="first-name"
+                  required
+                  class="mt-1 focus:ring-blue-500 focus:border-blue-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border p-2"
+                />
+              </div>
+              <div>
+                <label
+                  for="last-name"
+                  class="block text-sm font-medium text-gray-700"
+                  >Last name</label
+                >
+                <input
+                  type="text"
+                  name="last-name"
+                  id="last-name"
+                  class="mt-1 focus:ring-blue-500 focus:border-blue-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border p-2"
+                />
+              </div>
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700"
+                >Email</label
+              >
+              <input
+                type="email"
+                name="email"
+                id="email"
+                required
+                class="mt-1 focus:ring-blue-500 focus:border-blue-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border p-2"
+              />
+            </div>
+            <div>
+              <label
+                for="message"
+                class="block text-sm font-medium text-gray-700"
+                >Message</label
+              >
+              <div class="mt-1">
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  class="shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border border-gray-300 rounded-md p-2"
+                ></textarea>
+              </div>
+            </div>
+            <div>
+              <button
+                type="submit"
+                class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              >
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- LOGIN PAGE -->
+      <div id="login-page" class="page-section hidden">
+        <div
+          class="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
+        >
+          <div
+            class="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow-lg"
+          >
+            <div class="text-center">
+              <i class="fas fa-feather-alt text-blue-600 text-5xl mx-auto"></i>
+              <h2 class="mt-6 text-3xl font-extrabold text-gray-900">
+                Sign in to your account
+              </h2>
+              <p class="mt-2 text-sm text-gray-600">
+                Or
+                <a
+                  href="#"
+                  class="font-medium text-blue-600 hover:text-blue-500"
+                >
+                  start your 14-day free trial
+                </a>
+              </p>
+            </div>
+            <form class="mt-8 space-y-6" onsubmit="handleLogin(event)">
+              <input type="hidden" name="remember" value="true" />
+              <div class="rounded-md shadow-sm -space-y-px">
+                <div>
+                  <label for="email-address" class="sr-only"
+                    >Email address</label
+                  >
+                  <input
+                    id="email-address"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                    placeholder="Email address"
+                  />
+                </div>
+                <div>
+                  <label for="password" class="sr-only">Password</label>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                    placeholder="Password"
+                  />
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                  <input
+                    id="remember-me"
+                    name="remember-me"
+                    type="checkbox"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  />
+                  <label
+                    for="remember-me"
+                    class="ml-2 block text-sm text-gray-900"
+                  >
+                    Remember me
+                  </label>
+                </div>
+
+                <div class="text-sm">
+                  <a
+                    href="#"
+                    class="font-medium text-blue-600 hover:text-blue-500"
+                  >
+                    Forgot your password?
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <button
+                  type="submit"
+                  class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                >
+                  <span
+                    class="absolute left-0 inset-y-0 flex items-center pl-3"
+                  >
+                    <i
+                      class="fas fa-lock text-blue-500 group-hover:text-blue-400"
+                    ></i>
+                  </span>
+                  Sign in
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="md:flex md:justify-between">
+          <div class="mb-6 md:mb-0">
+            <span
+              class="font-bold text-xl serif tracking-tight flex items-center gap-2"
+            >
+              <i class="fas fa-feather-alt text-blue-400"></i> TimeswithVicky
+            </span>
+            <p class="mt-2 text-sm text-gray-300">
+              Sharing ideas, one post at a time.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
+            <div>
+              <h2
+                class="mb-6 text-sm font-semibold text-gray-400 uppercase tracking-wider"
+              >
+                Resources
+              </h2>
+              <ul class="text-gray-300 space-y-2">
+                <li>
+                  <a href="#" class="hover:text-white transition">Blog</a>
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition">Newsletter</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h2
+                class="mb-6 text-sm font-semibold text-gray-400 uppercase tracking-wider"
+              >
+                Legal
+              </h2>
+              <ul class="text-gray-300 space-y-2">
+                <li>
+                  <a href="#" class="hover:text-white transition"
+                    >Privacy Policy</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition"
+                    >Terms &amp; Conditions</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mt-8 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-base text-gray-400">
+            &copy; 2024 Lumina Blog Inc. All rights reserved.
+          </p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a href="#" class="text-gray-400 hover:text-white"
+              ><i class="fab fa-facebook text-xl"></i
+            ></a>
+            <a href="#" class="text-gray-400 hover:text-white"
+              ><i class="fab fa-twitter text-xl"></i
+            ></a>
+            <a href="#" class="text-gray-400 hover:text-white"
+              ><i class="fab fa-instagram text-xl"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Function to handle page switching
+      function showPage(pageId) {
+        // 1. Hide all pages
+        const pages = ["home", "blog", "about", "contact", "login"];
+        pages.forEach((id) => {
+          document.getElementById(id + "-page").classList.add("hidden");
+
+          // Reset nav link styles
+          const navLink = document.getElementById("nav-" + id);
+          if (navLink && id !== "login") {
+            // login button has specific styling
+            navLink.classList.remove("active", "text-blue-600");
+            navLink.classList.add("text-gray-500", "border-transparent");
+          }
+        });
+
+        // 2. Show the selected page
+        document.getElementById(pageId + "-page").classList.remove("hidden");
+
+        // 3. Style the active nav link
+        const activeLink = document.getElementById("nav-" + pageId);
+        if (activeLink && pageId !== "login") {
+          activeLink.classList.add("active", "text-blue-600");
+          activeLink.classList.remove("text-gray-500", "border-transparent");
+        }
+
+        // 4. Close mobile menu if open
+        document.getElementById("mobile-menu").classList.add("hidden");
+
+        // 5. Scroll to top
+        window.scrollTo(0, 0);
+      }
+
+      // Mobile menu toggle
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.toggle("hidden");
+      }
+
+      // Handle Login Submit
+      function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById("email-address").value;
+        // alert(Logged in successfully as ${email}! (This is a demo));
+        showPage("home"); // Redirect to home after login
+      }
+
+      // Handle Contact Submit
+      function handleContactSubmit(e) {
+        e.preventDefault();
+        alert("Message sent! We'll get back to you shortly.");
+        e.target.reset();
+      }
+
+      // Initialize default page (Home)
+      document.addEventListener("DOMContentLoaded", () => {
+        showPage("home");
+      });
+    </script>
+  </body>
+</html>
